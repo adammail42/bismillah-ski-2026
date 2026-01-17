@@ -67,6 +67,10 @@
             margin-bottom: 25px;
         }
         
+        .form-group.hidden {
+            display: none;
+        }
+        
         label.main-label {
             display: block;
             margin-bottom: 12px;
@@ -370,7 +374,7 @@
             0% { transform: rotate(0deg); }
             100% { transform: rotate(360deg); }
         }
-        
+
         .section-divider {
             border: none;
             height: 2px;
@@ -381,6 +385,28 @@
         .promo-highlight {
             color: #e74c3c;
             font-weight: bold;
+        }
+        
+        /* Snowboard stance info */
+        .stance-info {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .stance-info-item {
+            flex: 1;
+            background: #f8f9fa;
+            padding: 12px;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 0.85rem;
+        }
+        
+        .stance-info-item strong {
+            display: block;
+            color: #667eea;
+            margin-bottom: 5px;
         }
     </style>
 </head>
@@ -450,6 +476,34 @@
                             <label class="radio-option">
                                 <input type="radio" name="jenis" value="snowboard">
                                 <span>🏂 Set Snowboard</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <!-- 4b. Kaki Depan Snowboard (hanya muncul jika pilih snowboard) -->
+                    <div class="form-group hidden" id="stanceGroup">
+                        <label class="main-label">🦶 Kaki yang di depan (Stance) <span class="required">*</span></label>
+                        <div class="stance-info">
+                            <div class="stance-info-item">
+                                <strong>Regular</strong>
+                                Kaki KIRI di depan
+                            </div>
+                            <div class="stance-info-item">
+                                <strong>Goofy</strong>
+                                Kaki KANAN di depan
+                            </div>
+                        </div>
+                        <div class="hint">
+                            💡 <b>Tips:</b> Kalau belum tau, coba bayangkan sedang meluncur di lantai licin — kaki mana yang secara natural kamu taruh di depan?
+                        </div>
+                        <div class="radio-group">
+                            <label class="radio-option">
+                                <input type="radio" name="stance" value="regular">
+                                <span>Regular<div class="price-tag">(Kaki kiri depan)</div></span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="stance" value="goofy">
+                                <span>Goofy<div class="price-tag">(Kaki kanan depan)</div></span>
                             </label>
                         </div>
                     </div>
@@ -606,6 +660,7 @@
                             <tr><td>Papan Snowboard Saja</td><td>¥3,200</td><td>¥2,200</td></tr>
                             <tr><td>Sepatu Ski Saja</td><td>¥2,800</td><td>¥2,000</td></tr>
                             <tr><td>Sepatu Snowboard Saja</td><td>¥2,800</td><td>¥2,000</td></tr>
+                            <tr><td>🛷 Serodotan (Sledge)</td><td colspan="2">¥500</td></tr>
                         </table>
                         <div class="radio-group">
                             <label class="radio-option">
@@ -623,6 +678,10 @@
                             <label class="radio-option">
                                 <input type="radio" name="lainnya" value="sepatuSnowboard">
                                 <span>Sepatu Snowboard Saja</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="lainnya" value="sledge">
+                                <span>🛷 Serodotan (Sledge)</span>
                             </label>
                             <label class="radio-option">
                                 <input type="radio" name="lainnya" value="tidak" checked>
@@ -688,7 +747,8 @@
                 papanSki: { dewasa: 2800, anak: 2000 },
                 papanSnowboard: { dewasa: 3200, anak: 2200 },
                 sepatuSki: { dewasa: 2800, anak: 2000 },
-                sepatuSnowboard: { dewasa: 2800, anak: 2000 }
+                sepatuSnowboard: { dewasa: 2800, anak: 2000 },
+                sledge: { dewasa: 500, anak: 500 } // Serodotan sama harganya
             }
         };
         
@@ -696,7 +756,7 @@
         // GOOGLE APPS SCRIPT URL
         // Ganti dengan URL Web App Anda setelah deploy
         // ============================================
-        const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzUACPShtfYZ_Dlh-bRr29Oh6YApreqttfAsla2rXrm1w9yslH5bHnv6MylodAUUAJi/exec';
+        const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwme-LqRN1RgKgf5WtyDgH3SENEvSV1piVio8d1ggvtis-8vUJG_PuQbKKxbQMsakuA/exec';
         
         // ============================================
         // ELEMENTS
@@ -707,6 +767,28 @@
         const livePrice = document.getElementById('livePrice');
         const loadingOverlay = document.getElementById('loadingOverlay');
         const resultSummary = document.getElementById('resultSummary');
+        const stanceGroup = document.getElementById('stanceGroup');
+        
+        // ============================================
+        // SHOW/HIDE STANCE QUESTION FOR SNOWBOARD
+        // ============================================
+        document.querySelectorAll('input[name="jenis"]').forEach(input => {
+            input.addEventListener('change', function() {
+                if (this.value === 'snowboard') {
+                    stanceGroup.classList.remove('hidden');
+                    // Make stance required
+                    document.querySelectorAll('input[name="stance"]').forEach(s => s.required = true);
+                } else {
+                    stanceGroup.classList.add('hidden');
+                    // Remove required and clear selection
+                    document.querySelectorAll('input[name="stance"]').forEach(s => {
+                        s.required = false;
+                        s.checked = false;
+                    });
+                }
+                updateLivePrice();
+            });
+        });
         
         // ============================================
         // CALCULATE PRICE
@@ -767,7 +849,8 @@
                     papanSki: 'Papan Ski Saja',
                     papanSnowboard: 'Papan Snowboard Saja',
                     sepatuSki: 'Sepatu Ski Saja',
-                    sepatuSnowboard: 'Sepatu Snowboard Saja'
+                    sepatuSnowboard: 'Sepatu Snowboard Saja',
+                    sledge: '🛷 Serodotan (Sledge)'
                 };
                 breakdown.push({
                     label: labelLain[lainnya],
@@ -814,6 +897,7 @@
             e.preventDefault();
             
             const { total, breakdown } = calculatePrice();
+            const jenis = document.querySelector('input[name="jenis"]:checked')?.value;
             
             // Collect form data
             const formData = {
@@ -822,6 +906,7 @@
                 usia: document.querySelector('input[name="usia"]:checked')?.value,
                 tinggi: document.getElementById('tinggi').value,
                 jenis: document.querySelector('input[name="jenis"]:checked')?.value,
+                stance: jenis === 'snowboard' ? (document.querySelector('input[name="stance"]:checked')?.value || '-') : '-',
                 ukuranSepatu: document.getElementById('ukuranSepatu').value,
                 sewaBaju: document.querySelector('input[name="sewaBaju"]:checked')?.value,
                 ukuranBaju: document.querySelector('input[name="ukuranBaju"]:checked')?.value || '-',
@@ -864,6 +949,21 @@
                         <span>${formData.ukuranSepatu} cm</span>
                     </div>
                 `;
+                
+                // Add stance info if snowboard
+                if (formData.jenis === 'snowboard' && formData.stance !== '-') {
+                    const stanceLabel = {
+                        regular: 'Regular (Kaki kiri depan)',
+                        goofy: 'Goofy (Kaki kanan depan)',
+                        belumtau: 'Belum tau'
+                    };
+                    summaryHTML += `
+                        <div class="result-item">
+                            <span>Stance Snowboard:</span>
+                            <span>${stanceLabel[formData.stance]}</span>
+                        </div>
+                    `;
+                }
                 
                 // Add breakdown items
                 breakdown.forEach(item => {
@@ -912,6 +1012,7 @@
         // ============================================
         function resetForm() {
             form.reset();
+            stanceGroup.classList.add('hidden');
             formScreen.classList.remove('hide');
             resultScreen.classList.remove('show');
             updateLivePrice();
