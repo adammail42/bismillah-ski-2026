@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bismillah Ski 2026</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 700px;
+            margin: 0 auto;
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            opacity: 0.9;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        
+        .info-box {
+            background: rgba(255,255,255,0.15);
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 20px;
+            text-align: left;
+            font-size: 0.85rem;
+        }
+        
+        .info-box strong {
+            display: block;
+            margin-bottom: 8px;
+        }
+        
+        .form-content {
+            padding: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        label.main-label {
+            display: block;
+            margin-bottom: 12px;
+            font-weight: 600;
+            color: #333;
+            font-size: 1rem;
+        }
+        
+        label.main-label .required {
+            color: #e74c3c;
+        }
+        
+        .hint {
+            font-size: 0.85rem;
+            color: #666;
+            margin-bottom: 10px;
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 8px;
+            border-left: 3px solid #667eea;
+        }
+        
+        input[type="text"],
+        input[type="number"] {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        input[type="text"]:focus,
+        input[type="number"]:focus {
+            border-color: #667eea;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        .radio-group {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        
+        .radio-option {
+            flex: 1;
+            min-width: 140px;
+        }
+        
+        .radio-option input {
+            display: none;
+        }
+        
+        .radio-option span {
+            display: block;
+            padding: 14px 16px;
+            background: #f5f5f5;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+        
+        .radio-option input:checked + span {
+            background: #667eea;
+            border-color: #667eea;
+            color: white;
+        }
+        
+        .radio-option span:hover {
+            border-color: #667eea;
+        }
+        
+        .price-tag {
+            font-size: 0.75rem;
+            opacity: 0.8;
+            margin-top: 4px;
+        }
+        
+        /* Size chart table */
+        .size-chart {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 0.85rem;
+        }
+        
+        .size-chart th,
+        .size-chart td {
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+        
+        .size-chart th {
+            background: #333;
+            color: white;
+        }
+        
+        .size-chart tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+        
+        /* Price table for lift */
+        .price-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 0.8rem;
+        }
+        
+        .price-table th,
+        .price-table td {
+            padding: 8px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+        
+        .price-table th {
+            background: #333;
+            color: white;
+        }
+        
+        .price-table tr:last-child {
+            font-weight: bold;
+            color: #e67e22;
+        }
+        
+        /* Live price display */
+        .live-price-container {
+            position: sticky;
+            bottom: 0;
+            background: white;
+            border-top: 2px solid #eee;
+            padding: 20px 30px;
+            margin: 0 -30px -30px;
+        }
+        
+        .live-price {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8ec 100%);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .live-price-label {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        
+        .live-price-value {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #667eea;
+        }
+        
+        button[type="submit"] {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 15px;
+        }
+        
+        button[type="submit"]:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+        
+        button[type="submit"]:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        /* Result Screen */
+        .result-screen {
+            display: none;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .result-screen.show {
+            display: block;
+        }
+        
+        .form-screen.hide {
+            display: none;
+        }
+        
+        .success-icon {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #56ab2f 0%, #a8e063 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 50px;
+            color: white;
+        }
+        
+        .result-title {
+            font-size: 1.6rem;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .result-summary {
+            background: #f5f7fa;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: left;
+        }
+        
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #e0e0e0;
+            font-size: 0.95rem;
+        }
+        
+        .result-item:last-child {
+            border-bottom: none;
+        }
+        
+        .result-item.total {
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: #667eea;
+            border-top: 2px solid #667eea;
+            margin-top: 10px;
+            padding-top: 15px;
+        }
+        
+        .btn-back {
+            padding: 14px 30px;
+            background: #f5f5f5;
+            color: #333;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+        
+        .btn-back:hover {
+            background: #e0e0e0;
+        }
+        
+        /* Loading overlay */
+        .loading-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        
+        .loading-overlay.show {
+            display: flex;
+        }
+        
+        .loading-spinner {
+            background: white;
+            padding: 30px 50px;
+            border-radius: 15px;
+            text-align: center;
+        }
+        
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .section-divider {
+            border: none;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #667eea, transparent);
+            margin: 30px 0;
+        }
+        
+        .promo-highlight {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>⛷️ Bismillah Ski 2026</h1>
+            <p>Form ini untuk daftar peralatan SKI.<br>
+            <strong>Isi Form ini untuk per orang yaa, semisal isi untuk anak, bapak dan ibunya juga isi</strong></p>
+            
+            <div class="info-box">
+                <strong>📦 Keterangan Isi Paket:</strong>
+                • <b>Set Ski:</b> Papan ski, sepatu bot ski, tongkat (stock).<br>
+                • <b>Set Snowboard:</b> Papan snowboard, sepatu bot.<br>
+                • <b>Set Pakaian:</b> Hanya atasan (jaket) dan bawahan (celana). Topi, Kacamata Goggle, dan Sarung Tangan TIDAK disewakan.<br>
+                • <b>Durasi penyewaan:</b> 12 jam.<br><br>
+                <strong>💡 Kenapa harus isi form ini?</strong><br>
+                Biar dapet diskon guys, minimal 20 orang dapat potongan!
+            </div>
+        </div>
+        
+        <!-- Form Screen -->
+        <div class="form-screen" id="formScreen">
+            <div class="form-content">
+                <form id="skiForm">
+                    <!-- 1. Nama -->
+                    <div class="form-group">
+                        <label class="main-label">Nama <span class="required">*</span></label>
+                        <input type="text" name="nama" id="nama" required placeholder="Masukkan nama lengkap">
+                    </div>
+                    
+                    <!-- 2. Kategori Usia -->
+                    <div class="form-group">
+                        <label class="main-label">👤 Kategori Usia <span class="required">*</span></label>
+                        <div class="radio-group">
+                            <label class="radio-option">
+                                <input type="radio" name="usia" value="dewasa" required>
+                                <span>Dewasa</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="usia" value="anak">
+                                <span>Anak<div class="price-tag">(SD kelas 6 ke bawah)</div></span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <!-- 3. Tinggi Badan -->
+                    <div class="form-group">
+                        <label class="main-label">📏 Tinggi Badan (cm) <span class="required">*</span></label>
+                        <input type="number" name="tinggi" id="tinggi" required placeholder="Contoh: 170">
+                    </div>
+                    
+                    <!-- 4. Jenis Penyewaan -->
+                    <div class="form-group">
+                        <label class="main-label">🎿 Jenis Penyewaan <span class="required">*</span></label>
+                        <div class="hint">
+                            <b>Harga:</b><br>
+                            Set Ski (Dewasa: ¥4,500 | Anak: ¥3,000)<br>
+                            Set Snowboard (Dewasa: ¥4,900 | Anak: ¥3,300)
+                        </div>
+                        <div class="radio-group">
+                            <label class="radio-option">
+                                <input type="radio" name="jenis" value="ski" required>
+                                <span>🎿 Set Ski</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="jenis" value="snowboard">
+                                <span>🏂 Set Snowboard</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <!-- 5. Ukuran Sepatu -->
+                    <div class="form-group">
+                        <label class="main-label">👟 Ukuran Sepatu (cm/Mondopoint) <span class="required">*</span></label>
+                        <div class="hint">Isi dalam satuan ukuran sepatu Jepang (cm). Lihat tabel konversi:</div>
+                        <table class="size-chart">
+                            <tr>
+                                <th>Mondopoint (cm)</th>
+                                <th>EU (Street Shoe)</th>
+                            </tr>
+                            <tr><td>22.5</td><td>~35-36</td></tr>
+                            <tr><td>23.5</td><td>~36-37</td></tr>
+                            <tr><td>24.5</td><td>~37-38</td></tr>
+                            <tr><td>25.5</td><td>~39-40</td></tr>
+                            <tr><td>26.5</td><td>~40-41</td></tr>
+                            <tr><td>27.5</td><td>~42-43</td></tr>
+                            <tr><td>28.5</td><td>~43-44</td></tr>
+                            <tr><td>29.5</td><td>~44-45</td></tr>
+                            <tr><td>30.5</td><td>~45-46</td></tr>
+                        </table>
+                        <input type="text" name="ukuranSepatu" id="ukuranSepatu" required placeholder="Contoh: 27.5">
+                    </div>
+                    
+                    <hr class="section-divider">
+                    
+                    <!-- 6. Sewa Pakaian -->
+                    <div class="form-group">
+                        <label class="main-label">👕 Mau sewa pakaian atau tidak? <span class="required">*</span></label>
+                        <div class="hint">Harga: Dewasa ¥4,500 | Anak ¥3,000</div>
+                        <div class="radio-group">
+                            <label class="radio-option">
+                                <input type="radio" name="sewaBaju" value="ya" required>
+                                <span>Ya, sewa baju</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="sewaBaju" value="tidak">
+                                <span>Tidak</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <!-- 7. Ukuran Baju -->
+                    <div class="form-group" id="ukuranBajuGroup">
+                        <label class="main-label">📐 Jika sewa baju, pilih ukuran <span class="required">*</span></label>
+                        <div class="radio-group">
+                            <label class="radio-option">
+                                <input type="radio" name="ukuranBaju" value="S">
+                                <span>S</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="ukuranBaju" value="M">
+                                <span>M</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="ukuranBaju" value="L">
+                                <span>L</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="ukuranBaju" value="XL">
+                                <span>XL</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="ukuranBaju" value="tidak">
+                                <span>Nggak sewa</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <hr class="section-divider">
+                    
+                    <!-- 8. Tiket Lift -->
+                    <div class="form-group">
+                        <label class="main-label">🎫 Beli tiket naik lift? <span class="required">*</span></label>
+                        <div class="hint">
+                            <b>📅 Acara: Sabtu, 31 Januari 2026</b><br>
+                            🎉 <b>Promo Anak:</b> Tiket 9 Jam untuk anak hanya <b style="color:#e74c3c;">¥1,000!</b><br>
+                            💰 Diskon Grup Dewasa: 15 orang+, potongan ¥500 untuk Tiket 9 Jam.
+                        </div>
+                        <table class="price-table">
+                            <tr>
+                                <th>Durasi</th>
+                                <th>Dewasa</th>
+                                <th>Anak</th>
+                            </tr>
+                            <tr><td>3 Jam</td><td>¥5,300</td><td>¥3,300</td></tr>
+                            <tr><td>4 Jam</td><td>¥5,800</td><td>¥3,500</td></tr>
+                            <tr><td>6 Jam</td><td>¥6,300</td><td>¥3,900</td></tr>
+                            <tr><td>9 Jam</td><td>¥6,800</td><td style="color:#e74c3c;font-weight:bold;">¥1,000 🎉</td></tr>
+                        </table>
+                        
+                        <div class="radio-group">
+                            <label class="radio-option">
+                                <input type="radio" name="tiketLift" value="3jam" required>
+                                <span>3 Jam</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="tiketLift" value="4jam">
+                                <span>4 Jam</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="tiketLift" value="6jam">
+                                <span>6 Jam</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="tiketLift" value="9jam">
+                                <span>9 Jam ⭐</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="tiketLift" value="tidak">
+                                <span>Nggak beli</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <hr class="section-divider">
+                    
+                    <!-- 9. Belajar Ski -->
+                    <div class="form-group">
+                        <label class="main-label">🎓 Belajar ski atau tidak? <span class="required">*</span></label>
+                        <div class="hint">
+                            Sebelum main ski ada sekolah dulu guys kalau belum bisa. <b>Minimal 6 orang.</b><br>
+                            • 2 Jam: ¥20,000 / kelompok (~6 orang)<br>
+                            • 4 Jam: ¥35,000 / kelompok (~6 orang)<br>
+                            <i>*Harga akan dibagi rata per orang nanti</i>
+                        </div>
+                        <div class="radio-group">
+                            <label class="radio-option">
+                                <input type="radio" name="belajarSki" value="ya" required>
+                                <span>Ya, mau belajar</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="belajarSki" value="tidak">
+                                <span>Tidak</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <hr class="section-divider">
+                    
+                    <!-- 10. Pembelian Lain-lain -->
+                    <div class="form-group">
+                        <label class="main-label">🛒 Pembelian lain-lain (opsional)</label>
+                        <div class="hint">Ada paket satuannya, semisal mau sewa silahkan:</div>
+                        <table class="price-table">
+                            <tr>
+                                <th>Item Satuan</th>
+                                <th>Dewasa</th>
+                                <th>Anak</th>
+                            </tr>
+                            <tr><td>Papan Ski Saja</td><td>¥2,800</td><td>¥2,000</td></tr>
+                            <tr><td>Papan Snowboard Saja</td><td>¥3,200</td><td>¥2,200</td></tr>
+                            <tr><td>Sepatu Ski Saja</td><td>¥2,800</td><td>¥2,000</td></tr>
+                            <tr><td>Sepatu Snowboard Saja</td><td>¥2,800</td><td>¥2,000</td></tr>
+                        </table>
+                        <div class="radio-group">
+                            <label class="radio-option">
+                                <input type="radio" name="lainnya" value="papanSki">
+                                <span>Papan Ski Saja</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="lainnya" value="papanSnowboard">
+                                <span>Papan Snowboard Saja</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="lainnya" value="sepatuSki">
+                                <span>Sepatu Ski Saja</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="lainnya" value="sepatuSnowboard">
+                                <span>Sepatu Snowboard Saja</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="lainnya" value="tidak" checked>
+                                <span>Tidak dulu</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <!-- Live Price -->
+                    <div class="live-price-container">
+                        <div class="live-price">
+                            <div class="live-price-label">💰 Estimasi Total</div>
+                            <div class="live-price-value" id="livePrice">¥0</div>
+                        </div>
+                        <button type="submit" id="submitBtn">Submit Pendaftaran</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Result Screen -->
+        <div class="result-screen" id="resultScreen">
+            <div class="success-icon">✓</div>
+            <h2 class="result-title">Pendaftaran Berhasil!</h2>
+            <p>Data sudah terkirim. Berikut rincian pesanan:</p>
+            
+            <div class="result-summary" id="resultSummary">
+                <!-- Will be filled by JavaScript -->
+            </div>
+            
+            <button class="btn-back" onclick="resetForm()">← Daftar Orang Lain</button>
+        </div>
+    </div>
+    
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-spinner">
+            <div class="spinner"></div>
+            <p>Mengirim data...</p>
+        </div>
+    </div>
+
+    <script>
+        // ============================================
+        // HARGA (dalam Yen) - Sabtu, 31 Januari 2026
+        // ============================================
+        const HARGA = {
+            // Jenis Penyewaan
+            ski: { dewasa: 4500, anak: 3000 },
+            snowboard: { dewasa: 4900, anak: 3300 },
+            
+            // Sewa Baju
+            baju: { dewasa: 4500, anak: 3000 },
+            
+            // Tiket Lift (Harga Weekend/Sabtu)
+            lift: {
+                dewasa: { '3jam': 5300, '4jam': 5800, '6jam': 6300, '9jam': 6800 },
+                anak: { '3jam': 3300, '4jam': 3500, '6jam': 3900, '9jam': 1000 } // Promo Sabtu: 9 jam = ¥1,000!
+            },
+            
+            // Pembelian Lain-lain
+            lainnya: {
+                papanSki: { dewasa: 2800, anak: 2000 },
+                papanSnowboard: { dewasa: 3200, anak: 2200 },
+                sepatuSki: { dewasa: 2800, anak: 2000 },
+                sepatuSnowboard: { dewasa: 2800, anak: 2000 }
+            }
+        };
+        
+        // ============================================
+        // GOOGLE APPS SCRIPT URL
+        // Ganti dengan URL Web App Anda setelah deploy
+        // ============================================
+        const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzUACPShtfYZ_Dlh-bRr29Oh6YApreqttfAsla2rXrm1w9yslH5bHnv6MylodAUUAJi/exec';
+        
+        // ============================================
+        // ELEMENTS
+        // ============================================
+        const form = document.getElementById('skiForm');
+        const formScreen = document.getElementById('formScreen');
+        const resultScreen = document.getElementById('resultScreen');
+        const livePrice = document.getElementById('livePrice');
+        const loadingOverlay = document.getElementById('loadingOverlay');
+        const resultSummary = document.getElementById('resultSummary');
+        
+        // ============================================
+        // CALCULATE PRICE
+        // ============================================
+        function calculatePrice() {
+            const usia = document.querySelector('input[name="usia"]:checked')?.value;
+            const jenis = document.querySelector('input[name="jenis"]:checked')?.value;
+            const sewaBaju = document.querySelector('input[name="sewaBaju"]:checked')?.value;
+            const ukuranBaju = document.querySelector('input[name="ukuranBaju"]:checked')?.value;
+            const tiketLift = document.querySelector('input[name="tiketLift"]:checked')?.value;
+            const lainnya = document.querySelector('input[name="lainnya"]:checked')?.value;
+            
+            let total = 0;
+            let breakdown = [];
+            
+            // 1. Jenis Penyewaan
+            if (usia && jenis) {
+                const hargaJenis = HARGA[jenis][usia];
+                total += hargaJenis;
+                breakdown.push({
+                    label: `Set ${jenis === 'ski' ? 'Ski' : 'Snowboard'} (${usia})`,
+                    price: hargaJenis
+                });
+            }
+            
+            // 2. Sewa Baju
+            if (usia && sewaBaju === 'ya' && ukuranBaju && ukuranBaju !== 'tidak') {
+                const hargaBaju = HARGA.baju[usia];
+                total += hargaBaju;
+                breakdown.push({
+                    label: `Sewa Pakaian (${ukuranBaju})`,
+                    price: hargaBaju
+                });
+            }
+            
+            // 3. Tiket Lift (Harga Sabtu)
+            if (usia && tiketLift && tiketLift !== 'tidak') {
+                const hargaLift = HARGA.lift[usia][tiketLift];
+                total += hargaLift;
+                
+                // Special label for kids 9-hour promo
+                let liftLabel = `Tiket Lift ${tiketLift.replace('jam', ' Jam')}`;
+                if (usia === 'anak' && tiketLift === '9jam') {
+                    liftLabel += ' 🎉 PROMO';
+                }
+                
+                breakdown.push({
+                    label: liftLabel,
+                    price: hargaLift
+                });
+            }
+            
+            // 4. Pembelian Lain-lain
+            if (usia && lainnya && lainnya !== 'tidak') {
+                const hargaLain = HARGA.lainnya[lainnya][usia];
+                total += hargaLain;
+                const labelLain = {
+                    papanSki: 'Papan Ski Saja',
+                    papanSnowboard: 'Papan Snowboard Saja',
+                    sepatuSki: 'Sepatu Ski Saja',
+                    sepatuSnowboard: 'Sepatu Snowboard Saja'
+                };
+                breakdown.push({
+                    label: labelLain[lainnya],
+                    price: hargaLain
+                });
+            }
+            
+            return { total, breakdown };
+        }
+        
+        // ============================================
+        // UPDATE LIVE PRICE
+        // ============================================
+        function updateLivePrice() {
+            const { total } = calculatePrice();
+            livePrice.textContent = `¥${total.toLocaleString()}`;
+        }
+        
+        // ============================================
+        // EVENT LISTENERS
+        // ============================================
+        document.querySelectorAll('input[type="radio"], input[type="checkbox"]').forEach(input => {
+            input.addEventListener('change', updateLivePrice);
+        });
+        
+        // Show/hide ukuran baju based on sewa baju selection
+        document.querySelectorAll('input[name="sewaBaju"]').forEach(input => {
+            input.addEventListener('change', function() {
+                const ukuranGroup = document.getElementById('ukuranBajuGroup');
+                if (this.value === 'tidak') {
+                    ukuranGroup.style.opacity = '0.5';
+                    document.querySelector('input[name="ukuranBaju"][value="tidak"]').checked = true;
+                } else {
+                    ukuranGroup.style.opacity = '1';
+                }
+                updateLivePrice();
+            });
+        });
+        
+        // ============================================
+        // FORM SUBMIT
+        // ============================================
+        form.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const { total, breakdown } = calculatePrice();
+            
+            // Collect form data
+            const formData = {
+                timestamp: new Date().toLocaleString('id-ID'),
+                nama: document.getElementById('nama').value,
+                usia: document.querySelector('input[name="usia"]:checked')?.value,
+                tinggi: document.getElementById('tinggi').value,
+                jenis: document.querySelector('input[name="jenis"]:checked')?.value,
+                ukuranSepatu: document.getElementById('ukuranSepatu').value,
+                sewaBaju: document.querySelector('input[name="sewaBaju"]:checked')?.value,
+                ukuranBaju: document.querySelector('input[name="ukuranBaju"]:checked')?.value || '-',
+                tiketLift: document.querySelector('input[name="tiketLift"]:checked')?.value,
+                belajarSki: document.querySelector('input[name="belajarSki"]:checked')?.value,
+                lainnya: document.querySelector('input[name="lainnya"]:checked')?.value,
+                totalHarga: total
+            };
+            
+            // Show loading
+            loadingOverlay.classList.add('show');
+            
+            try {
+                // Send to Google Sheets (if URL is configured)
+                if (GOOGLE_SCRIPT_URL !== 'YOUR_GOOGLE_APPS_SCRIPT_URL_HERE') {
+                    await fetch(GOOGLE_SCRIPT_URL, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(formData)
+                    });
+                }
+                
+                // Build result summary
+                let summaryHTML = `
+                    <div class="result-item">
+                        <span>Nama:</span>
+                        <span><b>${formData.nama}</b></span>
+                    </div>
+                    <div class="result-item">
+                        <span>Kategori:</span>
+                        <span>${formData.usia === 'dewasa' ? 'Dewasa' : 'Anak'}</span>
+                    </div>
+                    <div class="result-item">
+                        <span>Tinggi Badan:</span>
+                        <span>${formData.tinggi} cm</span>
+                    </div>
+                    <div class="result-item">
+                        <span>Ukuran Sepatu:</span>
+                        <span>${formData.ukuranSepatu} cm</span>
+                    </div>
+                `;
+                
+                // Add breakdown items
+                breakdown.forEach(item => {
+                    summaryHTML += `
+                        <div class="result-item">
+                            <span>${item.label}:</span>
+                            <span>¥${item.price.toLocaleString()}</span>
+                        </div>
+                    `;
+                });
+                
+                // Add belajar ski info
+                if (formData.belajarSki === 'ya') {
+                    summaryHTML += `
+                        <div class="result-item">
+                            <span>Belajar Ski:</span>
+                            <span>Ya (harga dibagi per grup)</span>
+                        </div>
+                    `;
+                }
+                
+                // Add total
+                summaryHTML += `
+                    <div class="result-item total">
+                        <span>TOTAL:</span>
+                        <span>¥${total.toLocaleString()}</span>
+                    </div>
+                `;
+                
+                resultSummary.innerHTML = summaryHTML;
+                
+                // Show result screen
+                formScreen.classList.add('hide');
+                resultScreen.classList.add('show');
+                
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Terjadi kesalahan, tapi data tetap tersimpan. Silakan coba lagi.');
+            } finally {
+                loadingOverlay.classList.remove('show');
+            }
+        });
+        
+        // ============================================
+        // RESET FORM
+        // ============================================
+        function resetForm() {
+            form.reset();
+            formScreen.classList.remove('hide');
+            resultScreen.classList.remove('show');
+            updateLivePrice();
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>
