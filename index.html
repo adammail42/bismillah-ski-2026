@@ -408,6 +408,50 @@
             color: #667eea;
             margin-bottom: 5px;
         }
+        
+        /* Ticket type tabs */
+        .ticket-type-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .ticket-type-tab {
+            flex: 1;
+            padding: 12px;
+            background: #f5f5f5;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .ticket-type-tab.active {
+            background: #667eea;
+            border-color: #667eea;
+            color: white;
+        }
+        
+        .ticket-type-tab:hover {
+            border-color: #667eea;
+        }
+        
+        .ticket-options {
+            display: none;
+        }
+        
+        .ticket-options.active {
+            display: block;
+        }
+        
+        .sub-label {
+            font-weight: 600;
+            color: #555;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+        }
     </style>
 </head>
 <body>
@@ -425,7 +469,7 @@
                 • <b>Set Pakaian:</b> Hanya atasan (jaket) dan bawahan (celana). Topi, Kacamata Goggle, dan Sarung Tangan TIDAK disewakan.<br>
                 • <b>Durasi penyewaan:</b> 12 jam.<br><br>
                 <strong>💡 Kenapa harus isi form ini?</strong><br>
-                Biar dapet diskon guys, minimal 20 orang dapat potongan!
+                Biar dapet diskon guys, minimal 15 orang dapat potongan!
             </div>
         </div>
         
@@ -477,6 +521,10 @@
                                 <input type="radio" name="jenis" value="snowboard">
                                 <span>🏂 Set Snowboard</span>
                             </label>
+                            <label class="radio-option">
+                                <input type="radio" name="jenis" value="tidak">
+                                <span>Tidak keduanya<div class="price-tag">(¥0)</div></span>
+                            </label>
                         </div>
                     </div>
                     
@@ -505,11 +553,15 @@
                                 <input type="radio" name="stance" value="goofy">
                                 <span>Goofy<div class="price-tag">(Kaki kanan depan)</div></span>
                             </label>
+                            <label class="radio-option">
+                                <input type="radio" name="stance" value="belumtau">
+                                <span>Belum tau</span>
+                            </label>
                         </div>
                     </div>
                     
                     <!-- 5. Ukuran Sepatu -->
-                    <div class="form-group">
+                    <div class="form-group" id="ukuranSepatuGroup">
                         <label class="main-label">👟 Ukuran Sepatu (cm/Mondopoint) <span class="required">*</span></label>
                         <div class="hint">Isi dalam satuan ukuran sepatu Jepang (cm). Lihat tabel konversi:</div>
                         <table class="size-chart">
@@ -527,7 +579,19 @@
                             <tr><td>29.5</td><td>~44-45</td></tr>
                             <tr><td>30.5</td><td>~45-46</td></tr>
                         </table>
-                        <input type="text" name="ukuranSepatu" id="ukuranSepatu" required placeholder="Contoh: 27.5">
+                        <div class="radio-group" style="margin-bottom: 15px;">
+                            <label class="radio-option">
+                                <input type="radio" name="sewaSepatu" value="ya" required>
+                                <span>Sewa sepatu</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="sewaSepatu" value="tidak">
+                                <span>Tidak sewa sepatu</span>
+                            </label>
+                        </div>
+                        <div id="inputUkuranSepatu">
+                            <input type="text" name="ukuranSepatu" id="ukuranSepatu" placeholder="Contoh: 27.5">
+                        </div>
                     </div>
                     
                     <hr class="section-divider">
@@ -582,42 +646,88 @@
                         <label class="main-label">🎫 Beli tiket naik lift? <span class="required">*</span></label>
                         <div class="hint">
                             <b>📅 Acara: Sabtu, 31 Januari 2026</b><br>
-                            🎉 <b>Promo Anak:</b> Tiket 9 Jam untuk anak hanya <b style="color:#e74c3c;">¥1,000!</b><br>
+                            <b>Catatan:</b> Tiket menggunakan sistem IC Ticket (tidak ada uang deposit).<br>
+                            🎉 <b>Promo Anak:</b> Tiket Durasi 9 Jam untuk anak hanya <b style="color:#e74c3c;">¥1,000!</b><br>
                             💰 Diskon Grup Dewasa: 15 orang+, potongan ¥500 untuk Tiket 9 Jam.
                         </div>
-                        <table class="price-table">
-                            <tr>
-                                <th>Durasi</th>
-                                <th>Dewasa</th>
-                                <th>Anak</th>
-                            </tr>
-                            <tr><td>3 Jam</td><td>¥5,300</td><td>¥3,300</td></tr>
-                            <tr><td>4 Jam</td><td>¥5,800</td><td>¥3,500</td></tr>
-                            <tr><td>6 Jam</td><td>¥6,300</td><td>¥3,900</td></tr>
-                            <tr><td>9 Jam</td><td>¥6,800</td><td style="color:#e74c3c;font-weight:bold;">¥1,000 🎉</td></tr>
-                        </table>
                         
-                        <div class="radio-group">
-                            <label class="radio-option">
-                                <input type="radio" name="tiketLift" value="3jam" required>
-                                <span>3 Jam</span>
-                            </label>
-                            <label class="radio-option">
-                                <input type="radio" name="tiketLift" value="4jam">
-                                <span>4 Jam</span>
-                            </label>
-                            <label class="radio-option">
-                                <input type="radio" name="tiketLift" value="6jam">
-                                <span>6 Jam</span>
-                            </label>
-                            <label class="radio-option">
-                                <input type="radio" name="tiketLift" value="9jam">
-                                <span>9 Jam ⭐</span>
-                            </label>
-                            <label class="radio-option">
-                                <input type="radio" name="tiketLift" value="tidak">
-                                <span>Nggak beli</span>
-                            </label>
+                        <!-- Ticket Type Tabs -->
+                        <div class="ticket-type-tabs">
+                            <div class="ticket-type-tab active" data-type="durasi">⏱️ Tiket Durasi</div>
+                            <div class="ticket-type-tab" data-type="poin">🎟️ Tiket Poin</div>
+                            <div class="ticket-type-tab" data-type="tidak">❌ Tidak Beli</div>
+                        </div>
+                        
+                        <!-- Tiket Durasi Options -->
+                        <div class="ticket-options active" id="ticketDurasi">
+                            <p class="sub-label">Tiket Durasi (Time Ticket) - Waktu dimulai saat melewati gerbang pertama kali</p>
+                            <table class="price-table">
+                                <tr>
+                                    <th>Durasi</th>
+                                    <th>Dewasa</th>
+                                    <th>Anak</th>
+                                </tr>
+                                <tr><td>3 Jam</td><td>¥5,300</td><td>¥3,300</td></tr>
+                                <tr><td>4 Jam</td><td>¥5,800</td><td>¥3,500</td></tr>
+                                <tr><td>6 Jam</td><td>¥6,300</td><td>¥3,900</td></tr>
+                                <tr><td>9 Jam</td><td>¥6,800</td><td style="color:#e74c3c;font-weight:bold;">¥1,000 🎉</td></tr>
+                            </table>
+                            <div class="radio-group">
+                                <label class="radio-option">
+                                    <input type="radio" name="tiketLift" value="3jam">
+                                    <span>3 Jam</span>
+                                </label>
+                                <label class="radio-option">
+                                    <input type="radio" name="tiketLift" value="4jam">
+                                    <span>4 Jam</span>
+                                </label>
+                                <label class="radio-option">
+                                    <input type="radio" name="tiketLift" value="6jam">
+                                    <span>6 Jam</span>
+                                </label>
+                                <label class="radio-option">
+                                    <input type="radio" name="tiketLift" value="9jam">
+                                    <span>9 Jam ⭐</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <!-- Tiket Poin Options -->
+                        <div class="ticket-options" id="ticketPoin">
+                            <p class="sub-label">Tiket Poin (Kaisuken) - Berkurang 1 poin setiap melewati gerbang</p>
+                            <table class="price-table">
+                                <tr>
+                                    <th>Jumlah Poin</th>
+                                    <th>Harga (Dewasa & Anak sama)</th>
+                                </tr>
+                                <tr><td>1 Kali Jalan</td><td>¥1,300</td></tr>
+                                <tr><td>3 Kali Jalan</td><td>¥2,700</td></tr>
+                                <tr><td>5 Kali Jalan</td><td>¥4,100</td></tr>
+                            </table>
+                            <div class="radio-group">
+                                <label class="radio-option">
+                                    <input type="radio" name="tiketLift" value="poin1">
+                                    <span>1 Kali Jalan<div class="price-tag">¥1,300</div></span>
+                                </label>
+                                <label class="radio-option">
+                                    <input type="radio" name="tiketLift" value="poin3">
+                                    <span>3 Kali Jalan<div class="price-tag">¥2,700</div></span>
+                                </label>
+                                <label class="radio-option">
+                                    <input type="radio" name="tiketLift" value="poin5">
+                                    <span>5 Kali Jalan<div class="price-tag">¥4,100</div></span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <!-- Tidak Beli Option -->
+                        <div class="ticket-options" id="ticketTidak">
+                            <div class="radio-group">
+                                <label class="radio-option" style="max-width: 200px;">
+                                    <input type="radio" name="tiketLift" value="tidak" checked>
+                                    <span>Tidak beli tiket lift</span>
+                                </label>
+                            </div>
                         </div>
                     </div>
                     
@@ -732,14 +842,22 @@
             // Jenis Penyewaan
             ski: { dewasa: 4500, anak: 3000 },
             snowboard: { dewasa: 4900, anak: 3300 },
+            tidak: { dewasa: 0, anak: 0 },
             
             // Sewa Baju
             baju: { dewasa: 4500, anak: 3000 },
             
-            // Tiket Lift (Harga Weekend/Sabtu)
-            lift: {
+            // Tiket Lift - Durasi (Harga Weekend/Sabtu)
+            liftDurasi: {
                 dewasa: { '3jam': 5300, '4jam': 5800, '6jam': 6300, '9jam': 6800 },
                 anak: { '3jam': 3300, '4jam': 3500, '6jam': 3900, '9jam': 1000 } // Promo Sabtu: 9 jam = ¥1,000!
+            },
+            
+            // Tiket Lift - Poin (Kaisuken) - sama untuk dewasa & anak
+            liftPoin: {
+                'poin1': 1300,
+                'poin3': 2700,
+                'poin5': 4100
             },
             
             // Pembelian Lain-lain
@@ -756,7 +874,7 @@
         // GOOGLE APPS SCRIPT URL
         // Ganti dengan URL Web App Anda setelah deploy
         // ============================================
-        const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwme-LqRN1RgKgf5WtyDgH3SENEvSV1piVio8d1ggvtis-8vUJG_PuQbKKxbQMsakuA/exec';
+        const GOOGLE_SCRIPT_URL = 'YOUR_GOOGLE_APPS_SCRIPT_URL_HERE';
         
         // ============================================
         // ELEMENTS
@@ -768,6 +886,39 @@
         const loadingOverlay = document.getElementById('loadingOverlay');
         const resultSummary = document.getElementById('resultSummary');
         const stanceGroup = document.getElementById('stanceGroup');
+        const ukuranSepatuInput = document.getElementById('inputUkuranSepatu');
+        
+        // ============================================
+        // TICKET TYPE TABS
+        // ============================================
+        document.querySelectorAll('.ticket-type-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                // Remove active from all tabs
+                document.querySelectorAll('.ticket-type-tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.ticket-options').forEach(o => o.classList.remove('active'));
+                
+                // Add active to clicked tab
+                this.classList.add('active');
+                const type = this.dataset.type;
+                
+                // Show corresponding options
+                if (type === 'durasi') {
+                    document.getElementById('ticketDurasi').classList.add('active');
+                    // Uncheck all lift tickets
+                    document.querySelectorAll('input[name="tiketLift"]').forEach(i => i.checked = false);
+                } else if (type === 'poin') {
+                    document.getElementById('ticketPoin').classList.add('active');
+                    // Uncheck all lift tickets
+                    document.querySelectorAll('input[name="tiketLift"]').forEach(i => i.checked = false);
+                } else {
+                    document.getElementById('ticketTidak').classList.add('active');
+                    // Check "tidak" option
+                    document.querySelector('input[name="tiketLift"][value="tidak"]').checked = true;
+                }
+                
+                updateLivePrice();
+            });
+        });
         
         // ============================================
         // SHOW/HIDE STANCE QUESTION FOR SNOWBOARD
@@ -791,6 +942,22 @@
         });
         
         // ============================================
+        // SHOW/HIDE SHOE SIZE INPUT
+        // ============================================
+        document.querySelectorAll('input[name="sewaSepatu"]').forEach(input => {
+            input.addEventListener('change', function() {
+                if (this.value === 'tidak') {
+                    ukuranSepatuInput.style.display = 'none';
+                    document.getElementById('ukuranSepatu').required = false;
+                    document.getElementById('ukuranSepatu').value = '';
+                } else {
+                    ukuranSepatuInput.style.display = 'block';
+                    document.getElementById('ukuranSepatu').required = true;
+                }
+            });
+        });
+        
+        // ============================================
         // CALCULATE PRICE
         // ============================================
         function calculatePrice() {
@@ -807,11 +974,13 @@
             // 1. Jenis Penyewaan
             if (usia && jenis) {
                 const hargaJenis = HARGA[jenis][usia];
-                total += hargaJenis;
-                breakdown.push({
-                    label: `Set ${jenis === 'ski' ? 'Ski' : 'Snowboard'} (${usia})`,
-                    price: hargaJenis
-                });
+                if (hargaJenis > 0) {
+                    total += hargaJenis;
+                    breakdown.push({
+                        label: `Set ${jenis === 'ski' ? 'Ski' : 'Snowboard'} (${usia})`,
+                        price: hargaJenis
+                    });
+                }
             }
             
             // 2. Sewa Baju
@@ -824,21 +993,36 @@
                 });
             }
             
-            // 3. Tiket Lift (Harga Sabtu)
-            if (usia && tiketLift && tiketLift !== 'tidak') {
-                const hargaLift = HARGA.lift[usia][tiketLift];
-                total += hargaLift;
+            // 3. Tiket Lift
+            if (tiketLift && tiketLift !== 'tidak') {
+                let hargaLift = 0;
+                let liftLabel = '';
                 
-                // Special label for kids 9-hour promo
-                let liftLabel = `Tiket Lift ${tiketLift.replace('jam', ' Jam')}`;
-                if (usia === 'anak' && tiketLift === '9jam') {
-                    liftLabel += ' 🎉 PROMO';
+                // Check if it's poin ticket
+                if (tiketLift.startsWith('poin')) {
+                    hargaLift = HARGA.liftPoin[tiketLift];
+                    const poinLabels = {
+                        'poin1': '1 Kali Jalan',
+                        'poin3': '3 Kali Jalan',
+                        'poin5': '5 Kali Jalan'
+                    };
+                    liftLabel = `Tiket Poin - ${poinLabels[tiketLift]}`;
+                } else if (usia) {
+                    // Durasi ticket
+                    hargaLift = HARGA.liftDurasi[usia][tiketLift];
+                    liftLabel = `Tiket Lift ${tiketLift.replace('jam', ' Jam')}`;
+                    if (usia === 'anak' && tiketLift === '9jam') {
+                        liftLabel += ' 🎉 PROMO';
+                    }
                 }
                 
-                breakdown.push({
-                    label: liftLabel,
-                    price: hargaLift
-                });
+                if (hargaLift > 0) {
+                    total += hargaLift;
+                    breakdown.push({
+                        label: liftLabel,
+                        price: hargaLift
+                    });
+                }
             }
             
             // 4. Pembelian Lain-lain
@@ -898,6 +1082,7 @@
             
             const { total, breakdown } = calculatePrice();
             const jenis = document.querySelector('input[name="jenis"]:checked')?.value;
+            const sewaSepatu = document.querySelector('input[name="sewaSepatu"]:checked')?.value;
             
             // Collect form data
             const formData = {
@@ -907,10 +1092,10 @@
                 tinggi: document.getElementById('tinggi').value,
                 jenis: document.querySelector('input[name="jenis"]:checked')?.value,
                 stance: jenis === 'snowboard' ? (document.querySelector('input[name="stance"]:checked')?.value || '-') : '-',
-                ukuranSepatu: document.getElementById('ukuranSepatu').value,
+                ukuranSepatu: sewaSepatu === 'ya' ? document.getElementById('ukuranSepatu').value : 'Tidak sewa',
                 sewaBaju: document.querySelector('input[name="sewaBaju"]:checked')?.value,
                 ukuranBaju: document.querySelector('input[name="ukuranBaju"]:checked')?.value || '-',
-                tiketLift: document.querySelector('input[name="tiketLift"]:checked')?.value,
+                tiketLift: document.querySelector('input[name="tiketLift"]:checked')?.value || 'tidak',
                 belajarSki: document.querySelector('input[name="belajarSki"]:checked')?.value,
                 lainnya: document.querySelector('input[name="lainnya"]:checked')?.value,
                 totalHarga: total
@@ -944,11 +1129,17 @@
                         <span>Tinggi Badan:</span>
                         <span>${formData.tinggi} cm</span>
                     </div>
-                    <div class="result-item">
-                        <span>Ukuran Sepatu:</span>
-                        <span>${formData.ukuranSepatu} cm</span>
-                    </div>
                 `;
+                
+                // Add shoe size if renting
+                if (formData.ukuranSepatu !== 'Tidak sewa') {
+                    summaryHTML += `
+                        <div class="result-item">
+                            <span>Ukuran Sepatu:</span>
+                            <span>${formData.ukuranSepatu} cm</span>
+                        </div>
+                    `;
+                }
                 
                 // Add stance info if snowboard
                 if (formData.jenis === 'snowboard' && formData.stance !== '-') {
@@ -1013,6 +1204,14 @@
         function resetForm() {
             form.reset();
             stanceGroup.classList.add('hidden');
+            ukuranSepatuInput.style.display = 'block';
+            
+            // Reset ticket tabs
+            document.querySelectorAll('.ticket-type-tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.ticket-options').forEach(o => o.classList.remove('active'));
+            document.querySelector('.ticket-type-tab[data-type="durasi"]').classList.add('active');
+            document.getElementById('ticketDurasi').classList.add('active');
+            
             formScreen.classList.remove('hide');
             resultScreen.classList.remove('show');
             updateLivePrice();
